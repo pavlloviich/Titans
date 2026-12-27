@@ -1,33 +1,42 @@
-import { Script, LiveActivity } from "scripting"
+import { Script, LiveActivity, Dialog } from "scripting"
 import { Titans } from "./live_activity"
+
+const key = "titans.session.v104"
+const logKey = "titans.diagnostic.v104"
+const shared = { shared: true }
 
 async function main() {
   try {
-    const lastError = Storage.get<string>("titans_last_error")
-    if (lastError) console.error("Previous button error:", lastError)
-    Storage.remove("titans_last_error")
-    const previous = Storage.get<{ id: string }>("titans_session")
+    const previousDiagnostic = Storage.get<string>(logKey, shared)
+    if (previousDiagnostic) {
+      await Dialog.alert({ title: "ТИТАНЫ · диагностика", message: previousDiagnostic })
+    }
+    const previous = Storage.get<{ id: string }>(key, shared)
+      ?? Storage.get<{ id: string }>("titans_session")
     if (previous?.id) {
       try {
         const old = await LiveActivity.from(previous.id, "TitansV3")
-        if (old) await old.end(undefined, { dismissTimeInterval: 0 })
+        const now = Date.now()
+        if (old) await old.end({ step: 6, session: now, start: now, end: now }, { dismissTimeInterval: 0 })
       } catch (error) {
         console.warn("Previous activity cleanup:", String(error))
       }
     }
-    Storage.remove("titans_session")
+    Storage.remove(key, shared)
     const before = await LiveActivity.getAllActivitiesIds()
     const activity = Titans()
     const now = Date.now()
     const started = await activity.start({ step: 0, session: now, start: now, end: now })
     if (!started) throw new Error("Не удалось запустить Live Activity")
     const after = await LiveActivity.getAllActivitiesIds()
-    const id = activity.activityId || after.find(item => !before.includes(item))
+    const id = after.find(item => !before.includes(item))
     if (!id) throw new Error("Не найден ID тренировки")
-    if (!Storage.set("titans_session", { id, step: 0, session: now })) throw new Error("Не удалось сохранить тренировку")
-    console.log("ТИТАНЫ 1.0.3 запущены")
+    if (!Storage.set(key, { id, step: 0, session: now }, shared)) throw new Error("Не удалось сохранить тренировку")
+    Storage.set(logKey, "Карточка создана. Обработчик кнопки ещё не срабатывал.", shared)
+    console.log("ТИТАНЫ 1.0.4 запущены")
   } catch (error) {
     console.error(String(error))
+    await Dialog.alert({ title: "Ошибка запуска", message: String(error) })
   } finally {
     Script.exit()
   }
