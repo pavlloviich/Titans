@@ -8,10 +8,11 @@ async function main() {
     Storage.remove("titans_last_error")
     const previous = Storage.get<{ id: string }>("titans_session")
     if (previous?.id) {
-      const old = await LiveActivity.from(previous.id, "TitansV3")
-      if (old) {
-        const now = Date.now()
-        await old.end({ step: 6, session: now, start: now, end: now }, { dismissTimeInterval: 0 })
+      try {
+        const old = await LiveActivity.from(previous.id, "TitansV3")
+        if (old) await old.end(undefined, { dismissTimeInterval: 0 })
+      } catch (error) {
+        console.warn("Previous activity cleanup:", String(error))
       }
     }
     Storage.remove("titans_session")
@@ -24,7 +25,7 @@ async function main() {
     const id = activity.activityId || after.find(item => !before.includes(item))
     if (!id) throw new Error("Не найден ID тренировки")
     if (!Storage.set("titans_session", { id, step: 0, session: now })) throw new Error("Не удалось сохранить тренировку")
-    console.log("ТИТАНЫ 1.0.2 запущены")
+    console.log("ТИТАНЫ 1.0.3 запущены")
   } catch (error) {
     console.error(String(error))
   } finally {
