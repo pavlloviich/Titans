@@ -1,4 +1,5 @@
 import { AppIntentManager, AppIntentProtocol, LiveActivity } from "scripting"
+import { registerTitans } from "./activity_builder"
 
 type Session = { id: string; step: number; session: number }
 const key = "titans.session.v104"
@@ -22,7 +23,15 @@ export const CompleteSet = AppIntentManager.register({
         throw new Error("Устаревшее действие или повторное нажатие")
       }
       record("2. Сессия найдена")
-      const activity = await LiveActivity.from(saved.id, "TitansV3")
+      let activity
+      try {
+        activity = await LiveActivity.from(saved.id, "TitansV3")
+      } catch (error) {
+        if (!String(error).includes("not registered")) throw error
+        record("2a. Регистрация интерфейса в обработчике")
+        registerTitans(CompleteSet)
+        activity = await LiveActivity.from(saved.id, "TitansV3")
+      }
       if (!activity) throw new Error("Не удалось получить активную карточку")
       record("3. Карточка найдена")
       const now = Date.now()
