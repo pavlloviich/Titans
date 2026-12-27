@@ -18,7 +18,7 @@ function Content(s: State) {
     <VStack spacing={4} padding={8}>
       <HStack>
         <Image systemName="dumbbell.fill" foregroundStyle="systemGreen" />
-        <Text font="caption">ТИТАНЫ · 1.0.1</Text>
+        <Text font="caption">ТИТАНЫ · 1.0.2</Text>
         <Spacer />
         <Text font="caption">{s.step}/6</Text>
       </HStack>
