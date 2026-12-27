@@ -33,7 +33,7 @@ async function main() {
     if (!id) throw new Error("Не найден ID тренировки")
     if (!Storage.set(key, { id, step: 0, session: state.session, state }, shared)) throw new Error("Не удалось сохранить тренировку")
     Storage.set(logKey, "Карточка создана.", shared)
-    console.log("ТИТАНЫ 1.0.8 запущены")
+    console.log("ТИТАНЫ 1.0.9 запущены")
   } catch (error) {
     console.error(String(error))
     await Dialog.alert({ title: "Ошибка запуска", message: String(error) })
