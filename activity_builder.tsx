@@ -20,12 +20,12 @@ export function registerTitans(CompleteSet: (params: Params) => any) {
         <HStack spacing={4}>
           <Image systemName="dumbbell.fill" foregroundStyle="systemGreen" />
           <Text font="caption" bold={true}>ТИТАНЫ</Text>
-          <Text font="caption2" foregroundStyle="secondary">1.0.8</Text>
+          <Text font="caption2" foregroundStyle="secondaryLabel">1.0.9</Text>
           <Spacer />
           {s.canUndo && !s.editing ? (
             <Button title="↶" intent={intent("undo")} buttonStyle="bordered" controlSize="mini" />
           ) : null}
-          <Text font="caption" foregroundStyle="secondary">{s.step}/{TOTAL}</Text>
+          <Text font="caption" foregroundStyle="secondaryLabel">{s.step}/{TOTAL}</Text>
         </HStack>
         {finished ? (
           <VStack spacing={4}>
@@ -36,13 +36,13 @@ export function registerTitans(CompleteSet: (params: Params) => any) {
         ) : s.editing ? (
           <VStack spacing={4}>
             <HStack>
-              <Text font="headline" lineLimit={1} minimumScaleFactor={0.75}>{exercise.name}</Text>
+              <Text font="headline" lineLimit={1} minScaleFactor={0.75}>{exercise.name}</Text>
               <Spacer />
-              <Text font="caption" foregroundStyle="secondary">Факт · {set}/3</Text>
+              <Text font="caption" foregroundStyle="secondaryLabel">Факт · {set}/3</Text>
             </HStack>
             <HStack spacing={6}>
               <VStack spacing={1}>
-                <Text font="caption2" foregroundStyle="secondary">ВЕС, КГ</Text>
+                <Text font="caption2" foregroundStyle="secondaryLabel">ВЕС, КГ</Text>
                 <HStack spacing={4}>
                   <Button title="−" buttonStyle="bordered" controlSize="regular" intent={intent("weightDown")} />
                   <Text font="headline">{s.weight}</Text>
@@ -51,7 +51,7 @@ export function registerTitans(CompleteSet: (params: Params) => any) {
               </VStack>
               <Spacer />
               <VStack spacing={1}>
-                <Text font="caption2" foregroundStyle="secondary">ПОВТОРЫ</Text>
+                <Text font="caption2" foregroundStyle="secondaryLabel">ПОВТОРЫ</Text>
                 <HStack spacing={4}>
                   <Button title="−" buttonStyle="bordered" controlSize="regular" intent={intent("repsDown")} />
                   <Text font="headline">{s.reps}</Text>
@@ -70,16 +70,16 @@ export function registerTitans(CompleteSet: (params: Params) => any) {
           <VStack spacing={4}>
             <ProgressView value={s.step} total={TOTAL} progressViewStyle="linear" tint="systemGreen" />
             <VStack alignment="leading" spacing={2}>
-              <Text font={s.expanded ? "headline" : "title2"} bold={true} lineLimit={1} minimumScaleFactor={0.75}>{exercise.name}</Text>
+              <Text font={s.expanded ? "headline" : "title2"} bold={true} lineLimit={1} minScaleFactor={0.75}>{exercise.name}</Text>
               <HStack>
                 <Text font="subheadline">{exercise.weight} кг × {exercise.reps} повт.</Text>
                 <Spacer />
-                <Text font="subheadline" foregroundStyle="secondary">Подход {set}/3</Text>
+                <Text font="subheadline" foregroundStyle="secondaryLabel">Подход {set}/3</Text>
               </HStack>
             </VStack>
             <HStack spacing={5}>
               <VStack alignment="leading" spacing={1}>
-                <Text font="caption2" foregroundStyle="secondary">{s.end > s.start ? "ОТДЫХ" : "СТАТУС"}</Text>
+                <Text font="caption2" foregroundStyle="secondaryLabel">{s.end > s.start ? "ОТДЫХ" : "СТАТУС"}</Text>
                 {s.end > s.start ? (
                   <TimerIntervalLabel from={s.start} to={s.end} countsDown={true} showsHours={false} font="headline" foregroundStyle="systemGreen" />
                 ) : <Text font="headline" foregroundStyle="systemGreen">Готов</Text>}
