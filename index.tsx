@@ -3,6 +3,9 @@ import { Titans } from "./live_activity"
 
 async function main() {
   try {
+    const lastError = Storage.get<string>("titans_last_error")
+    if (lastError) console.error("Previous button error:", lastError)
+    Storage.remove("titans_last_error")
     const previous = Storage.get<{ id: string }>("titans_session")
     if (previous?.id) {
       const old = await LiveActivity.from(previous.id, "TitansV3")
@@ -18,10 +21,10 @@ async function main() {
     const started = await activity.start({ step: 0, session: now, start: now, end: now })
     if (!started) throw new Error("Не удалось запустить Live Activity")
     const after = await LiveActivity.getAllActivitiesIds()
-    const id = after.find(item => !before.includes(item))
+    const id = activity.activityId || after.find(item => !before.includes(item))
     if (!id) throw new Error("Не найден ID тренировки")
-    Storage.set("titans_session", { id, step: 0, session: now })
-    console.log("ТИТАНЫ 1.0.1 запущены")
+    if (!Storage.set("titans_session", { id, step: 0, session: now })) throw new Error("Не удалось сохранить тренировку")
+    console.log("ТИТАНЫ 1.0.2 запущены")
   } catch (error) {
     console.error(String(error))
   } finally {
